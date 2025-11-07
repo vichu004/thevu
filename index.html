@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+        }
+
+        .container {
+            background: #fff;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .forms {
+            position: relative;
+            display: flex;
+            width: 200%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .form {
+            width: 50%;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #2575fc;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6a11cb;
+        }
+
+        .toggle-btn {
+            text-align: center;
+            margin-top: 10px;
+            cursor: pointer;
+            color: #2575fc;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <form action="/login" method="post">
+            <div class="forms" id="forms">
+                <!-- Login Form -->
+                <div class="form" id="login-form">
+                    <h2>Login</h2>
+                    <div class="input-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name ="email" placeholder="Enter your email">
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password">
+                    </div>
+                    <button type="submit">Login</button>
+                    <div class="toggle-btn" onclick="showRegister()">Don't have an account? Register</div>
+                </div>
+        </form>
+        <!-- Register Form -->
+        <form action="/register" method="post">
+            <div class="form" id="register-form">
+
+                <h2>Register</h2>
+                <div class="input-group">
+                    <label for="register-name">Name</label>
+                    <input type="text" id="register-name" name ="username" placeholder="Enter your name">
+                </div>
+                <div class="input-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name ="email" placeholder="Enter your email">
+                </div>
+                <div class="input-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name ="password" placeholder="Enter your password">
+                </div>
+                <button>Register</button>
+                <div class="toggle-btn" onclick="showLogin()">Already have an account? Login</div>
+            </form>
+            </div>
+        
+    </div>
+    </div>
+
+    <script>
+        const forms = document.getElementById('forms');
+
+        function showRegister() {
+            forms.style.transform = 'translateX(-50%)';
+        }
+
+        function showLogin() {
+            forms.style.transform = 'translateX(0)';
+        }
+    </script>
+</body>
+
+</html>

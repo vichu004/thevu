@@ -1,0 +1,16 @@
+{
+  "name": "authentication-of-user",
+  "version": "1.0.0",
+  "description": "This is a spmple login log out authentication using firebase ",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js"
+  },
+  "author": "Vishnu S",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "express": "^4.21.2",
+    "nodemon": "^3.1.7"
+  }
+}
